@@ -3,6 +3,12 @@
 Generate a Python module of UN/LOCODE identifiers from the official UNECE
 release archive.
 
+The generated `un_locode.py` is intended as a drop-in replacement for the
+outdated file shipped with NetBox at
+[`netbox/extras/data/un_locode.py`](https://raw.githubusercontent.com/netbox-community/netbox/refs/heads/main/netbox/extras/data/un_locode.py).
+The module exposes the same `UN_LOCODE` tuple of `(code, label)` pairs, so it
+can be swapped in without code changes on the consumer side.
+
 ## Requirements
 
 - Python 3.11+ (uses `tomllib`, standard library only)
