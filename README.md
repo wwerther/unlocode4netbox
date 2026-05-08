@@ -53,3 +53,8 @@ The generated module is plain Python and can be imported directly:
 ```python
 from build.un_locode import UN_LOCODE
 ```
+
+## License
+
+Released under the [MIT License](LICENSE). Use, modify and redistribute freely;
+the software is provided as-is, without any warranty or liability.
