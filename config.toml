@@ -5,9 +5,11 @@ input = "release/txt/UNLOCODE Codelist.xml"
 subdivisions = "release/csv/SubdivisionCodes.csv"
 output = "build/un_locode.py"
 
+netbox_unlocode= "https://github.com/netbox-community/netbox/raw/refs/heads/main/netbox/extras/data/un_locode.py"
+
 # Use the diacritics-free variant of the location name from the XML
 # (<NameWoDiacritics>) instead of <Name>. Set to false to keep diacritics.
-use_name_wo_diacritics = true
+use_name_wo_diacritics = false
 
 # ISO-3166-1 country list (CSV with a name and an alpha-2 code column).
 iso_source = "https://datahub.io/core/country-list/r/data.csv"

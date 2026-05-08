@@ -49,6 +49,7 @@ All configuration lives in [config.toml](config.toml):
 | `use_name_wo_diacritics` | When true (default), use `<NameWoDiacritics>` for location names; falls back to `<Name>` if missing. |
 | `iso_source` | URL of an ISO-3166-1 CSV used for country names. |
 | `iso_name_columns` / `iso_code_columns` | Candidate column names in the ISO CSV. |
+| `netbox_unlocode` | URL of the upstream NetBox `un_locode.py` used by the comparison script. |
 
 To force a fresh download, delete the cached ZIP file before running.
 
@@ -59,6 +60,26 @@ The generated module is plain Python and can be imported directly:
 ```python
 from build.un_locode import UN_LOCODE
 ```
+
+## Comparing against the NetBox upstream
+
+`compare_netbox.py` downloads the current NetBox `un_locode.py` from the URL
+configured as `netbox_unlocode` in [config.toml](config.toml), parses both
+modules and prints a summary plus per-entry diff:
+
+```bash
+python unlocodegen.py      # build build/un_locode.py first
+python compare_netbox.py
+```
+
+The output reports:
+
+- entry counts on both sides
+- codes only present in NetBox (i.e. removed upstream of the new release)
+- codes only present in the generated build (i.e. new entries)
+- entries whose label differs between the two modules
+
+The upstream file is cached at `download/netbox_un_locode.py`.
 
 ## License
 
