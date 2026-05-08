@@ -1,4 +1,16 @@
-source=https://opensource.unicc.org/un/unece/uncefact/vocab-locode/-/jobs/artifacts/2025-1/download?job=package-release
-zip=download/artifacts_2026.zip
-input=download/release/txt/UNLOCODE\ Codelist.xml
-output=build/un_locode.py
+source = "https://opensource.unicc.org/un/unece/uncefact/vocab-locode/-/jobs/artifacts/2025-1/download?job=package-release"
+zip = "download/artifacts_2026.zip"
+# Paths inside the extracted ZIP archive.
+input = "release/txt/UNLOCODE Codelist.xml"
+subdivisions = "release/csv/SubdivisionCodes.csv"
+output = "build/un_locode.py"
+
+# Use the diacritics-free variant of the location name from the XML
+# (<NameWoDiacritics>) instead of <Name>. Set to false to keep diacritics.
+use_name_wo_diacritics = true
+
+# ISO-3166-1 country list (CSV with a name and an alpha-2 code column).
+iso_source = "https://datahub.io/core/country-list/r/data.csv"
+iso_name_columns = ["Name", "name", "official_name_en", "common_name"]
+iso_code_columns = ["Code", "alpha-2", "alpha_2", "ISO3166-1-Alpha-2"]
+

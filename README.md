@@ -1,0 +1,55 @@
+# unlocodegen
+
+Generate a Python module of UN/LOCODE identifiers from the official UNECE
+release archive.
+
+## Requirements
+
+- Python 3.11+ (uses `tomllib`, standard library only)
+- Network access for the first run (downloads the release ZIP and an ISO-3166
+  country list)
+
+## Usage
+
+```bash
+python unlocodegen.py
+```
+
+The script:
+
+1. Reads `config.toml`.
+2. Downloads the release ZIP to the configured path if it is not already
+   present, otherwise reuses the local file.
+3. Extracts the archive into a temporary directory.
+4. Parses `UNLOCODE Codelist.xml` and `SubdivisionCodes.csv`.
+5. Fetches an ISO-3166-1 list to resolve country names.
+6. Writes `build/un_locode.py` containing a sorted `UN_LOCODE` tuple of
+   `(code, label)` pairs in the form `('AD-ALV', 'AD-ALV (Andorra la Vella, Andorra)')`.
+
+Subdivision names are inserted between location and country when the entry has
+a `<Subdivision>` element, e.g. `'ZW-ZMZ (Zimbabwe, Masvingo, Zimbabwe)'`.
+
+## Configuration
+
+All configuration lives in [config.toml](config.toml):
+
+| Key | Purpose |
+| --- | --- |
+| `source` | URL of the UNECE release ZIP. |
+| `zip` | Local cache path for the ZIP (relative to repo root). |
+| `input` | XML path inside the extracted archive. |
+| `subdivisions` | Subdivision CSV path inside the extracted archive. |
+| `output` | Destination Python module. |
+| `use_name_wo_diacritics` | When true (default), use `<NameWoDiacritics>` for location names; falls back to `<Name>` if missing. |
+| `iso_source` | URL of an ISO-3166-1 CSV used for country names. |
+| `iso_name_columns` / `iso_code_columns` | Candidate column names in the ISO CSV. |
+
+To force a fresh download, delete the cached ZIP file before running.
+
+## Output
+
+The generated module is plain Python and can be imported directly:
+
+```python
+from build.un_locode import UN_LOCODE
+```
