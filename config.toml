@@ -1,0 +1,4 @@
+source=https://opensource.unicc.org/un/unece/uncefact/vocab-locode/-/jobs/artifacts/2025-1/download?job=package-release
+zip=download/artifacts_2026.zip
+input=download/release/txt/UNLOCODE\ Codelist.xml
+output=build/un_locode.py
